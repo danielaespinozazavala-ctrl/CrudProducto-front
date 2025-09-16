@@ -1,0 +1,28 @@
+<div class="container">
+  <h1>CRUD de Productos</h1>
+
+  <div class="form-group">
+    <input type="text" [(ngModel)]="nombre" placeholder="Nombre" />
+    <input type="number" [(ngModel)]="precio" placeholder="Precio" />
+    <button (click)="agregarProducto()">Agregar</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of productos">
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.precio }}</td>
+        <td><button (click)="eliminarProducto(p.id)">Eliminar</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
